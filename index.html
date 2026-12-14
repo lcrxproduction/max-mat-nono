@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max, Mat & Nono — Vidéastes outdoor, ski & sport</title>
+<meta name="description" content="Trois vidéastes outdoor : réalisation, tournage et montage pour stations de ski, marques et athlètes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Open Sauce Sans : la police des titres de la présentation Canva */
+  @font-face{font-family:'Open Sauce';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@latest/latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Open Sauce';font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@latest/latin-800-normal.woff2) format('woff2')}
+  @font-face{font-family:'Open Sauce';font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@latest/latin-500-normal.woff2) format('woff2')}
+
+  :root{
+    --paper:#f4f4f2; --paper2:#ebebe7; --ink:#1d1c1a; --muted:#6c6a66; --line:#d9d8d3;
+    --red:#891b17; --red-d:#6d1512;
+    --title:'Open Sauce','Open Sans',system-ui,sans-serif;
+    --body:'Open Sans',system-ui,sans-serif;
+    --script:'Mrs Saint Delafield',cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1240px,92vw);margin:0 auto}
+  section{padding:clamp(4.5rem,10vw,8rem) 0}
+  h2,h3{font-family:var(--title);font-weight:800;line-height:1.02;letter-spacing:-.01em;color:var(--red)}
+  h2{font-size:clamp(2.6rem,6.5vw,5.2rem)}
+  .script{font-family:var(--script);font-weight:400;color:var(--red);line-height:.9;letter-spacing:0}
+  .sub-script{font-family:var(--script);color:var(--ink);font-size:clamp(2.4rem,4vw,3.6rem);line-height:1;display:block;margin-top:-.15em}
+  .kicker{font-size:.8rem;color:var(--red);font-style:italic}
+  b,strong{font-weight:700}
+
+  /* Ovale dessiné à la main, comme dans la présentation */
+  .oval{display:inline-block;position:relative;padding:.35rem 1.1rem;font-size:.85rem;color:var(--ink);white-space:nowrap}
+  .oval::before{content:"";position:absolute;inset:0;border:1.4px solid var(--red);border-radius:50%;transform:rotate(-2.5deg)}
+  .oval::after{content:"";position:absolute;inset:2px -3px -1px 2px;border:1px solid var(--red);border-radius:50%;transform:rotate(1.5deg);opacity:.55}
+  .scribble{background:linear-gradient(var(--red),var(--red)) bottom/100% 1.5px no-repeat;padding-bottom:.25rem}
+
+  /* EN-TÊTE (comme les pages du Canva) */
+  nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(244,244,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.solid{border-color:var(--line)}
+  nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px}
+  .names{color:var(--red);font-size:.78rem;line-height:1.05}
+  nav ul{display:flex;gap:2rem;list-style:none;font-size:.86rem;color:var(--red)}
+  nav ul a{position:relative}
+  nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+  nav ul a:hover::after{transform:scaleX(1)}
+  nav .right{justify-self:end;font-style:italic;color:var(--red);font-size:.9rem}
+  nav .right a{border-bottom:1px solid var(--red)}
+
+  /* HERO : bandeau papier + titre manuscrit + image plein cadre (page 1 du Canva) */
+  .hero{padding-top:70px}
+  .hero-top{text-align:center;padding:clamp(1.5rem,4vw,3rem) 0 0;position:relative;z-index:2}
+  .hero-top .kicker{font-style:normal;color:var(--red);font-size:.85rem;letter-spacing:.02em}
+  .hero h1{font-family:var(--script);font-weight:400;color:var(--red);font-size:clamp(4.2rem,17vw,15rem);line-height:.82;margin:.15em 0 -.14em}
+  .hero h1 .amp{margin:0 .12em 0 .22em}
+  .hero-media{position:relative;height:min(72svh,760px);min-height:380px;overflow:hidden;background:#222 center/cover no-repeat}
+  .hero-media .vwrap iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100%;min-width:177.78vh;transform:translate(-50%,-50%) scale(1.3);border:0}
+  .hero-media .caption{position:absolute;left:4vw;bottom:1.6rem;z-index:2;color:#fff;font-size:.85rem;font-style:italic;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero-media .ctas{position:absolute;right:4vw;bottom:1.4rem;z-index:2;display:flex;gap:.6rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;font:600 .88rem var(--body);cursor:pointer;border:0;transition:transform .2s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-d)}
+  .btn-white{background:#fff;color:var(--red)}
+  .btn-line{border:1.4px solid var(--red);color:var(--red);background:transparent}
+  .btn-line:hover{background:var(--red);color:#fff}
+
+  /* NOTRE PROJET (page rouge du Canva) */
+  .projet{background:var(--red);color:#f7e9e7;text-align:center}
+  .projet h2{color:#fff;text-transform:uppercase;letter-spacing:.01em}
+  .projet p{max-width:640px;margin:1.6rem auto 0;font-size:clamp(1rem,1.6vw,1.15rem)}
+  .projet p b{color:#fff}
+  .projet .oval{color:#fff;margin:2rem 0 .4rem;font-size:.92rem}
+  .projet .oval::before,.projet .oval::after{border-color:#fff}
+  .projet .mission{font-size:1rem;opacity:.9;margin-top:.8rem}
+
+  /* CONCEPT / OFFRE */
+  .concept{text-align:center;position:relative}
+  .concept h2{font-size:clamp(3rem,8vw,6.4rem)}
+  .concept .lead{max-width:620px;margin:1.6rem auto 0;font-size:1.05rem}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem 1.2rem;margin:2.4rem auto 0;max-width:760px}
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:4.5rem;text-align:left}
+  .offer{background:#fff;border:1px solid var(--line);border-radius:4px;padding:2.2rem 2rem 2.4rem;transition:transform .3s,box-shadow .3s}
+  .offer:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(137,27,23,.08)}
+  .offer h3{font-size:2rem}
+  .offer .sub-script{font-size:2.6rem;margin:0 0 1rem;color:var(--muted)}
+  .offer p{color:var(--muted);margin-bottom:1.2rem;font-size:.95rem}
+  .offer ul{list-style:none;font-size:.9rem}
+  .offer li{padding:.55rem 0;border-top:1px solid var(--line)}
+  .offer li::before{content:"○";color:var(--red);margin-right:.6rem;font-size:.7rem}
+
+  /* À LA UNE */
+  .feat{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:center}
+  .feat-media{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;background:#ddd;border-radius:3px}
+  .feat-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .feat-media:hover img{transform:scale(1.04)}
+  .play{position:absolute;inset:0;display:grid;place-items:center}
+  .play span{width:80px;height:80px;border-radius:50%;background:rgba(244,244,242,.92);display:grid;place-items:center;transition:transform .3s}
+  .play svg{width:24px;margin-left:4px;fill:var(--red)}
+  .feat-media:hover .play span{transform:scale(1.1)}
+  .feat-txt h3{font-size:clamp(2.2rem,3.8vw,3.4rem);margin:.4rem 0 .2rem}
+  .feat-txt p{color:var(--muted);margin:1.2rem 0 1.6rem}
+  .meta{display:flex;flex-wrap:wrap;gap:.6rem}
+
+  /* FILMS */
+  .films-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .col-head{border-bottom:1.4px solid var(--red);padding-bottom:.9rem;margin-bottom:1.6rem}
+  .col-head h3{font-size:clamp(2rem,3vw,2.6rem)}
+  .col-head .sub-script{font-size:clamp(1.9rem,2.6vw,2.4rem);color:var(--muted)}
+  .col{display:flex;flex-direction:column;gap:2.4rem}
+  .card.pending{cursor:default}
+  .card.pending .thumb::after{content:"Bientôt en ligne";position:absolute;inset:auto 0 0;padding:.6rem .8rem;font-size:.78rem;font-style:italic;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .card{cursor:pointer}
+  .card.hide{display:none}
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#ddd;border-radius:3px}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .card:hover .thumb img{transform:scale(1.06)}
+  .badge{position:absolute;top:.7rem;left:.7rem;font-size:.72rem;font-style:italic;background:var(--paper);color:var(--red);padding:.25rem .65rem;border-radius:999px}
+  .card h3{font-size:1.4rem;margin:1rem 0 .3rem}
+  .card .sub{font-size:.85rem;color:var(--muted)}
+  .card .legend{font-style:italic;color:var(--red);font-size:.8rem;margin-top:.4rem}
+
+  .wip{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:4.5rem}
+  .wip-item{border:1.4px dashed #c9a5a3;border-radius:4px;padding:1.8rem;display:flex;gap:1.2rem}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--red);margin-top:.55rem;flex:none;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .wip-item h4{font-family:var(--title);font-weight:800;font-size:1.35rem;color:var(--red)}
+  .wip-item p{color:var(--muted);font-size:.92rem}
+
+  /* NOUS */
+  .nous{background:#fff;border-block:1px solid var(--line);text-align:center}
+  .nous h2{text-transform:uppercase}
+  .nous .intro{margin-top:.8rem;font-weight:700}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.5rem;text-align:left}
+  .person{background:var(--paper);border-radius:4px;padding:2.2rem 2rem}
+  .person .ini{font-family:var(--script);font-size:6rem;color:var(--red);line-height:.7;height:4.2rem}
+  .person h3{font-size:2.1rem;font-weight:500;margin-top:.6rem}
+  .person .role{font-style:italic;color:var(--red);font-size:.85rem;margin:.2rem 0 1.1rem}
+  .person p{font-size:.92rem;margin-bottom:.7rem}
+  .person .work{font-style:italic;color:var(--red);font-size:.8rem;border-top:1px solid var(--line);padding-top:.8rem;margin-top:1rem}
+
+  /* MERCI / CONTACT (dernière page du Canva) */
+  .merci{position:relative;text-align:center;color:var(--ink);background:var(--paper2) center/cover no-repeat;overflow:hidden}
+  .merci::before{content:"";position:absolute;inset:0;background:rgba(244,244,242,.82)}
+  .merci .wrap{position:relative}
+  .merci .script{font-size:clamp(6rem,16vw,12rem)}
+  .merci .lead{max-width:540px;margin:0 auto;font-size:1.05rem}
+  .contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+  .contacts h4{font-family:var(--title);font-weight:800;color:var(--red);font-size:1.15rem;margin-bottom:.6rem}
+  .contacts a{display:block;font-size:.9rem;padding:.15rem 0}
+  .contacts a:hover{color:var(--red)}
+  .merci .ctas{margin-top:3rem}
+  footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.8rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  /* VIDÉOS AU SURVOL : lecteur, bouton son, plein écran */
+  .media{position:relative}
+  .vwrap{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s;pointer-events:none;z-index:1;background:#000}
+  .media.playing .vwrap{opacity:1}
+  .thumb .vwrap iframe,.feat-media .vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform:scale(1.12)}
+  .media.playing .play,.media.playing .badge{opacity:0}
+  .media.loading::after{content:"";position:absolute;left:.8rem;bottom:.8rem;z-index:3;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;animation:spin .8s linear infinite}
+  .hero-media.loading::after{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .play,.badge{transition:opacity .3s}
+  .ctrl{position:absolute;right:.7rem;bottom:.7rem;z-index:3;display:flex;gap:.45rem;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+  .card:hover .ctrl,.feat-media:hover .ctrl,.hero-media .ctrl,.media:fullscreen .ctrl{opacity:1;transform:none}
+  .ctrl button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(244,244,242,.92);color:var(--red);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+  .ctrl button:hover{transform:scale(1.08);background:#fff}
+  .ctrl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .snd .on-ico{display:none}
+  .snd.on .on-ico{display:block}
+  .snd.on .off-ico{display:none}
+  .hero-media .ctrl{left:4vw;right:auto;bottom:4.2rem}
+  .media:fullscreen{background:#000;border-radius:0}
+  .media:fullscreen img{display:none}
+  .media:fullscreen .vwrap{opacity:1}
+  .media:fullscreen .vwrap iframe{transform:none}
+  .hero-media:fullscreen .vwrap iframe{width:100%;height:100%;min-width:0;min-height:0;top:0;left:0;transform:none}
+  .media:fullscreen .ctrl{right:1.6rem;bottom:1.6rem;left:auto}
+  .media:fullscreen .ctrl button{width:46px;height:46px}
+  .media:fullscreen .caption,.media:fullscreen .ctas{display:none}
+  @media (hover:none){.thumb .ctrl,.feat-media .ctrl{display:none}}
+
+  /* LECTEUR */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(20,8,7,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+  .lb.open{display:flex}
+  .lb-inner{width:min(1200px,100%);aspect-ratio:16/9;max-height:84vh;position:relative}
+  .lb-inner.vertical{width:auto;height:84vh;aspect-ratio:9/16}
+  .lb iframe{width:100%;height:100%;border:0;background:#000}
+  .lb-close{position:absolute;top:1.2rem;right:1.6rem;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;opacity:.75}
+  .lb-close:hover{opacity:1}
+  .lb-cap{position:absolute;left:0;right:0;top:calc(100% + .8rem);font-size:.9rem;color:#cdb9b7}
+  .lb-cap b{color:#fff;margin-right:.5rem}
+
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    nav ul{display:none}
+    nav .wrap{grid-template-columns:1fr 1fr}
+    .feat,.offers,.team,.contacts{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr;gap:4rem}
+    .wip{grid-template-columns:1fr}
+    .hero-media .ctas{left:4vw;right:auto;bottom:1.2rem}
+    .hero-media .caption{bottom:auto;top:1.2rem}
+    .hero-media .ctrl{bottom:4.4rem}
+  }
+  @media (max-width:600px){
+    .lb-inner.vertical{height:78vh}
+  }
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="names">Mathieu<br>Maxime<br>Noémie</a>
+    <ul>
+      <li><a href="#projet">Notre projet</a></li>
+      <li><a href="#concept">Ce qu'on fait</a></li>
+      <li><a href="#films">Films</a></li>
+      <li><a href="#nous">Nous</a></li>
+    </ul>
+    <span class="right"><a href="#contact">Collaborer</a></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-top">
+    <span class="kicker">Vidéastes outdoor · Ski, trail & montagne</span>
+    <h1>Max, Mat <span class="amp">&amp;</span> Nono</h1>
+  </div>
+  <div class="hero-media" id="heroMedia">
+    <span class="caption" id="heroCaption"></span>
+    <div class="ctas">
+      <a href="#films" class="btn btn-white">Voir nos films</a>
+      <a href="#contact" class="btn btn-red">Travailler ensemble</a>
+    </div>
+  </div>
+</header>
+
+<!-- NOTRE PROJET -->
+<section class="projet" id="projet">
+  <div class="wrap rv">
+    <h2>Notre projet</h2>
+    <p>Nous sommes 3 vidéastes dans <b>l'outdoor &amp; le sport</b>, venant de 3 horizons différents. Et la <b>montagne</b> est notre <b>point de rencontre</b>.</p>
+    <span class="oval">Ce qui nous appelle</span>
+    <p class="mission">Mettre en avant votre station, votre marque ou votre saison au travers d'une belle vidéo.</p>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept" id="concept">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Ce qu'on fait</h2>
+      <span class="sub-script">pour vous</span>
+      <p class="lead">Des films courts et cinématiques qui mélangent nos deux passions, <b>le ski et la vidéo</b>, pour donner envie de venir, d'essayer ou de suivre.</p>
+      <div class="tags">
+        <span class="oval">Immersion</span><span class="oval">Sportif</span><span class="oval">Authenticité</span>
+        <span class="oval">Créatif</span><span class="oval">Cinématique</span><span class="oval">Mouvement</span>
+      </div>
+    </div>
+    <div class="offers rv">
+      <div class="offer">
+        <h3>Stations</h3><span class="sub-script">votre montagne</span>
+        <p>Faire ressentir l'ambiance d'une ouverture, d'un printemps ou d'une saison entière.</p>
+        <ul><li>Films de station & ouvertures</li><li>Événements & teasers</li><li>Formats courts pour vos réseaux</li></ul>
+      </div>
+      <div class="offer">
+        <h3>Marques</h3><span class="sub-script">vos produits</span>
+        <p>Montrer votre matériel en action, porté par de vrais pratiquants.</p>
+        <ul><li>Films de marque & campagnes</li><li>Teams athlètes & ambassadeurs</li><li>Reels, Shorts, TikTok, publicités</li></ul>
+      </div>
+      <div class="offer">
+        <h3>Athlètes</h3><span class="sub-script">votre histoire</span>
+        <p>Raconter une préparation, une course ou une saison, au plus près de l'effort.</p>
+        <ul><li>Documentaires</li><li>Suivi de saison & de course</li><li>Contenus pour vos partenaires</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À LA UNE -->
+<section style="padding-top:0">
+  <div class="wrap feat rv" id="featured"></div>
+</section>
+
+<!-- FILMS -->
+<section id="films" style="padding-top:0">
+  <div class="wrap">
+    <div class="films-head rv">
+      <div><h2>Nos films</h2><span class="sub-script">trois regards, trois projets chacun</span></div>
+    </div>
+    <div class="cols" id="grid"></div>
+    <div class="wip rv">
+      <div class="wip-item"><span class="dot"></span><div><h4>Hyrox Barcelone</h4><p>Documentaire athlète (2026). En cours de montage.</p></div></div>
+      <div class="wip-item"><span class="dot"></span><div><h4>SaintéLyon, le film</h4><p>80 km de nuit : la version longue arrive après le teaser. En cours de montage.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOUS -->
+<section class="nous" id="nous">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Nous</h2>
+      <p class="intro">3 approches différentes mais une même intention</p>
+      <span class="sub-script">donner vie à vos projets</span>
+    </div>
+    <div class="team rv">
+      <div class="person">
+        <div class="ini">M</div>
+        <h3>Mathieu</h3>
+        <div class="role">Vidéaste · Étalonnage</div>
+        <p>🏃 Les stades d'athlétisme sont devenus son terrain de jeu : d'abord en tant qu'<b>athlète</b>, puis en tant que <b>vidéaste</b>.</p>
+        <p>🎥 Sa spécialité, c'est la <b>couleur</b>. Très pointilleux sur le visuel de ses projets, il prend le temps d'embellir ses vidéos avec des <b>couleurs cinématiques</b>.</p>
+        <div class="work">Ouverture Val Thorens · Vlog ski · Antoine Ferranti</div>
+      </div>
+      <div class="person">
+        <div class="ini">M</div>
+        <h3>Maxime</h3>
+        <div class="role">Vidéaste · Captation</div>
+        <p>⛷️ Sportif <b>triathlète</b>, il est toujours motivé et prêt à suivre l'action sur le terrain.</p>
+        <p>🎥 Habitué aux tournages en <b>conditions outdoor</b>, il sait filmer le <b>mouvement</b> avec justesse et spontanéité, pour transmettre <b>l'énergie réelle du moment</b>.</p>
+        <div class="work">Backyard Ultra · SaintéLyon · Hyrox</div>
+      </div>
+      <div class="person">
+        <div class="ini">N</div>
+        <h3>Noémie</h3>
+        <div class="role">Photographe & vidéaste · Narration</div>
+        <p>🏔️ Grande <b>voyageuse</b> et <b>sportive</b>, elle aime raconter des histoires à travers ses aventures.</p>
+        <p>🎥 Animée par <b>l'artistique</b> et <b>l'outdoor</b>, elle joue avec les <b>émotions</b> et l'authenticité des mouvements pour créer une <b>ambiance immersive</b>.</p>
+        <div class="work">Liberté — Val-Cenis · Rando en Provence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCI / CONTACT -->
+<section class="merci" id="contact">
+  <div class="wrap rv">
+    <div class="script">Merci</div>
+    <p class="lead">Une station, une marque, une saison à raconter ? Écrivez-nous, on vous répond vite.</p>
+    <div class="contacts">
+      <div><h4>Mathieu</h4><a href="mailto:lcrx.production@gmail.com">lcrx.production@gmail.com</a><a href="https://www.instagram.com/lcrx.production/" target="_blank" rel="noopener">@lcrx.production</a></div>
+      <div><h4>Maxime</h4><a href="mailto:majournal.maxime@gmail.com">majournal.maxime@gmail.com</a><a href="https://www.instagram.com/maxime.majournal/" target="_blank" rel="noopener">@maxime.majournal</a><a href="https://maxime-portfolio.framer.website" target="_blank" rel="noopener">maxime-portfolio.framer.website</a></div>
+      <div><h4>Noémie</h4><a href="mailto:noemiesavary.pro@hotmail.com">noemiesavary.pro@hotmail.com</a><a href="https://www.instagram.com/noemiepro_/" target="_blank" rel="noopener">@noemiepro_</a><a href="https://www.noemiepro.com" target="_blank" rel="noopener">www.noemiepro.com</a></div>
+    </div>
+    <div class="ctas"><a href="mailto:lcrx.production@gmail.com,majournal.maxime@gmail.com,noemiesavary.pro@hotmail.com?subject=Projet%20vid%C3%A9o" class="btn btn-red">Écrire aux trois</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Max, Mat &amp; Nono</span>
+    <span style="font-style:italic;color:var(--red)">Ski · Trail · Ultra · Montagne</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+  <div class="lb-inner" id="lbInner"><iframe id="lbFrame" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Vidéo"></iframe><div class="lb-cap" id="lbCap"></div></div>
+</div>
+
+<script>
+/* ======= LES FILMS : modifier ici ======= */
+const FILMS = [
+  // Film commun, à la une et en fond de la page d'accueil
+  { id:"nwaPp0UCXSc", title:"Val d'Isère au printemps", tag:"Station", year:"2025", format:"Film de station", by:"Mathieu, Maxime & Noémie", role:"Réalisation, tournage, montage", featured:true,
+    pitch:"Notre premier film à trois : Val d'Isère au printemps, entre neige de fin de saison, soleil et l'esprit de la station. C'est le projet qui nous a réunis." },
+
+  // Mathieu
+  { owner:"Mathieu", id:"kH1kft6uq-4", title:"Ouverture Val Thorens", tag:"Station", year:"", format:"Film d'événement", by:"Mathieu", role:"Réalisation, tournage, montage" },
+  { owner:"Mathieu", id:"gQWSdI3-Bnw", title:"Vlog ski — Val Thorens", tag:"Vlog", year:"", format:"Vlog ski en station", by:"Mathieu", role:"Réalisation, tournage, montage" },
+  { owner:"Mathieu", id:"RI_l417Ivdk", title:"Antoine Ferranti — Le film", tag:"Portrait", year:"", format:"Portrait d'athlète", by:"Mathieu", role:"Réalisation, tournage, montage" },
+
+  // Maxime
+  { owner:"Maxime", id:"iGFWtDv01CU", title:"SaintéLyon — Teaser", tag:"Teaser", year:"2026", format:"Teaser, 80 km de nuit", by:"Maxime", role:"Réalisation, tournage, montage" },
+  { owner:"Maxime", id:"L1LdU3M-ki0", title:"Immersion militaire — Annecy", tag:"Événement", year:"2026", format:"Immersion promo d'événement", by:"Maxime", role:"Réalisation, tournage, montage" },
+  { owner:"Maxime", id:"3XZo8WVcEIw", title:"Backyard Ultra", tag:"Documentaire", year:"2025", format:"Documentaire athlète", by:"Maxime", role:"Réalisation, tournage, montage" },
+
+  // Noémie
+  { owner:"Noémie", id:"y62VJdyi9Tk", title:"Liberté — Val-Cenis", tag:"Montagne", year:"", format:"Film d'ambiance", by:"Noémie", role:"Réalisation, tournage, montage" },
+  { owner:"Noémie", id:"q1d0QmF0Pdk", title:"Fondations — Team Athlète TRL", tag:"Short", year:"", format:"Short vertical, Trail Running Lab", by:"Noémie", role:"Montage", vertical:true },
+  { owner:"Noémie", id:"emoDhV4tTWY", title:"Une rando en Provence", tag:"Outdoor", year:"2025", format:"Projet perso, randonnée", by:"Noémie", role:"Réalisation, tournage, montage" },
+];
+// Une colonne par personne, dans cet ordre
+const PEOPLE = [
+  { name:"Mathieu", tagline:"la couleur" },
+  { name:"Maxime",  tagline:"le mouvement" },
+  { name:"Noémie",  tagline:"l'émotion" },
+];
+/* ======================================== */
+
+const thumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const playSvg = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hero = FILMS.find(f => f.featured);
+
+// ---- Vidéos YouTube : lecture au survol, son, plein écran ----
+const ICONS = `
+  <button class="snd" type="button" aria-label="Activer ou couper le son">
+    <svg class="off-ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
+    <svg class="on-ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+  </button>
+  <button class="fs" type="button" aria-label="Plein écran">
+    <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+  </button>`;
+const canHover = matchMedia('(hover: hover)').matches;
+let apiResolve; const ytApi = new Promise(r => apiResolve = r);
+window.onYouTubeIframeAPIReady = () => apiResolve();
+const ytTag = document.createElement('script'); ytTag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(ytTag);
+
+// Son des vignettes : coupé par défaut, le choix est retenu pendant la visite
+let cardSound = sessionStorage.getItem('cardSound') === '1';
+let heroSound = false;
+
+class Preview {
+  constructor(box, film, getSound, setSound){
+    this.box = box; this.film = film; this.getSound = getSound; this.setSound = setSound; this.wanted = false;
+    box.classList.add('media'); box._pv = this;
+    const vw = document.createElement('div'); vw.className = 'vwrap'; vw.innerHTML = '<div></div>'; box.prepend(vw);
+    const c = document.createElement('div'); c.className = 'ctrl'; c.innerHTML = ICONS; box.appendChild(c);
+    this.slot = vw.firstChild; this.sndBtn = c.querySelector('.snd');
+    this.sndBtn.classList.toggle('on', getSound());
+    this.sndBtn.addEventListener('click', e => { e.stopPropagation(); this.setSound(!this.getSound()); this.applySound(); this.play(); });
+    c.querySelector('.fs').addEventListener('click', e => { e.stopPropagation(); this.fullscreen(); });
+  }
+  load(){
+    if (this.ready) return this.ready;
+    const id = this.film.id;
+    return this.ready = ytApi.then(() => new Promise(res => {
+      this.p = new YT.Player(this.slot, {
+        host: 'https://www.youtube-nocookie.com', videoId: id,
+        playerVars: { autoplay:1, mute:1, controls:0, rel:0, playsinline:1, modestbranding:1, iv_load_policy:3, disablekb:1, fs:0, loop:1, playlist:id },
+        events: {
+          onReady: () => { this.p.getIframe().tabIndex = -1; this.p.getIframe().setAttribute('allow','autoplay; encrypted-media; fullscreen'); res(); },
+          onStateChange: e => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              // Au tout premier lancement, YouTube affiche titre et boutons ~3 s : on garde la miniature pendant ce temps
+              if (this.warm) this.show();
+              else if (!this.warming) { this.warming = true; setTimeout(() => { this.warm = true; if (this.wanted) this.show(); }, 3000); }
+            }
+          }
+        }
+      });
+    }));
+  }
+  applySound(){
+    const on = this.getSound();
+    this.sndBtn.classList.toggle('on', on);
+    if (!this.p || !this.p.mute) return;
+    if (on) { this.p.unMute(); this.p.setVolume(100); } else this.p.mute();
+  }
+  show(){ this.box.classList.remove('loading'); this.box.classList.add('playing'); }
+  play(){
+    this.wanted = true; clearTimeout(this.stopT);
+    // Encore en lecture en arrière-plan : on la réaffiche tout de suite, sans repasser par l'écran YouTube
+    if (this.p && this.p.getPlayerState && this.p.getPlayerState() === YT.PlayerState.PLAYING && this.warm) { this.applySound(); this.show(); return; }
+    if (!this.box.classList.contains('playing')) this.box.classList.add('loading');
+    this.load().then(() => {
+      if (!this.wanted) return;
+      this.applySound(); this.p.playVideo();
+      // Si le navigateur refuse le son, on relance sans le son
+      setTimeout(() => { if (this.wanted && this.p.getPlayerState() !== YT.PlayerState.PLAYING && this.getSound()) { this.p.mute(); this.p.playVideo(); } }, 1500);
+    });
+  }
+  // Souris partie : on cache et coupe le son, la vidéo continue 20 s en arrière-plan puis s'arrête
+  hide(){
+    this.wanted = false;
+    this.box.classList.remove('playing', 'loading');
+    if (this.p && this.p.mute) this.p.mute();
+    clearTimeout(this.stopT);
+    this.stopT = setTimeout(() => this.pause(), 20000);
+  }
+  pause(){
+    this.wanted = false; clearTimeout(this.stopT);
+    if (this.p && this.p.pauseVideo) this.p.pauseVideo();
+    this.warm = false; this.warming = false;
+    this.box.classList.remove('playing', 'loading');
+  }
+  time(){ return this.p && this.p.getCurrentTime ? this.p.getCurrentTime() : 0; }
+  fullscreen(){
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    const req = this.box.requestFullscreen || this.box.webkitRequestFullscreen;
+    if (!req) { openFilm(this.film.id, this.time()); this.pause(); return; } // iPhone : grand lecteur
+    // Si le navigateur refuse le plein écran, on ouvre le grand lecteur à la place
+    const fallback = () => { if (document.fullscreenElement !== this.box && !lb.classList.contains('open')) { openFilm(this.film.id, this.time()); this.pause(); } };
+    Promise.resolve(req.call(this.box)).then(() => this.play()).catch(fallback);
+    setTimeout(fallback, 1000);
+  }
+}
+function setCardSound(on){
+  cardSound = on; sessionStorage.setItem('cardSound', on ? '1' : '0');
+  document.querySelectorAll('.thumb .snd, .feat-media .snd').forEach(b => b.classList.toggle('on', on));
+}
+document.addEventListener('fullscreenchange', () => {
+  // En sortant du plein écran, on remet la vignette en pause si la souris n'est plus dessus
+  document.querySelectorAll('.media').forEach(m => { const pv = m._pv; if (pv && pv !== heroPv && !document.fullscreenElement && !m.closest(':hover')) pv.hide(); });
+});
+
+// Hero : vidéo de fond avec son propre bouton son
+const heroMedia = document.getElementById('heroMedia');
+heroMedia.style.backgroundImage = `url(${thumb(hero.id)})`;
+document.getElementById('heroCaption').textContent = hero.title + (hero.year ? ' — ' + hero.year : '');
+const heroPv = new Preview(heroMedia, hero, () => heroSound, on => heroSound = on);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) heroPv.play(); else if (document.fullscreenElement !== heroMedia) heroPv.pause(); }, {threshold:.25}).observe(heroMedia);
+}
+// Fond de la section Merci : une image du film à la une
+document.querySelector('.merci').style.backgroundImage = `url(${thumb(hero.id)})`;
+
+// À la une
+document.getElementById('featured').innerHTML = `
+  <div class="feat-media" data-id="${hero.id}">
+    <img src="${thumb(hero.id)}" alt="${esc(hero.title)}" loading="lazy">
+    <div class="play"><span>${playSvg}</span></div>
+  </div>
+  <div class="feat-txt">
+    <span class="kicker">À la une</span>
+    <h3>${esc(hero.title)}</h3>
+    <span class="sub-script">notre film à trois</span>
+    <p>${esc(hero.pitch)}</p>
+    <div class="meta"><span class="oval">${esc(hero.format)}</span><span class="oval">${esc(hero.year)}</span><span class="oval">À trois caméras</span></div>
+  </div>`;
+
+// Trois colonnes : une par personne, trois projets chacun
+const grid = document.getElementById('grid');
+const card = f => `
+  <article class="card rv${f.id ? '' : ' pending'}" ${f.id ? `data-id="${f.id}" tabindex="0"` : ''}>
+    <div class="thumb"><img src="${f.id ? thumb(f.id) : f.poster}" alt="${esc(f.title)}" loading="lazy"><span class="badge">${esc(f.tag)}</span></div>
+    <h3>${esc(f.title)}</h3>
+    <p class="sub">${esc(f.format)}${f.year ? ' · ' + f.year : ''}</p>
+    <p class="legend">${esc(f.role)}</p>
+  </article>`;
+grid.innerHTML = PEOPLE.map(p => `
+  <div class="col">
+    <div class="col-head rv"><h3>${esc(p.name)}</h3><span class="sub-script">${esc(p.tagline)}</span></div>
+    ${FILMS.filter(f => f.owner === p.name).map(card).join('')}
+  </div>`).join('');
+
+// Lecture au survol (vignettes + film à la une)
+const hoverItems = [[document.querySelector('.feat-media'), document.querySelector('.feat-media'), hero],
+  ...[...grid.querySelectorAll('.card[data-id]')].map(c => [c, c.querySelector('.thumb'), FILMS.find(f => f.id === c.dataset.id)])];
+hoverItems.forEach(([zone, box, film]) => {
+  const pv = new Preview(box, film, () => cardSound, setCardSound);
+  zone._pv = pv;
+  if (canHover) {
+    let t;
+    zone.addEventListener('mouseenter', () => { t = setTimeout(() => pv.play(), 150); });
+    zone.addEventListener('mouseleave', () => { clearTimeout(t); if (document.fullscreenElement !== box) pv.hide(); });
+  }
+});
+
+// Grand lecteur (clic sur une vignette) : reprend là où l'aperçu en était
+const lb = document.getElementById('lb'), lbFrame = document.getElementById('lbFrame'), lbInner = document.getElementById('lbInner'), lbCap = document.getElementById('lbCap');
+function openFilm(id, start = 0){
+  const f = FILMS.find(x => x.id === id);
+  lbInner.classList.toggle('vertical', !!f.vertical);
+  lbFrame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&start=${Math.floor(start)}`;
+  lbCap.innerHTML = `<b>${esc(f.title)}</b>${esc(f.by)} · ${esc(f.role)}`;
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  heroPv.pause();
+}
+function closeFilm(){ lb.classList.remove('open'); lbFrame.src = ''; document.body.style.overflow = ''; if (heroMedia.getBoundingClientRect().bottom > 0) heroPv.play(); }
+document.addEventListener('click', e => {
+  if (e.target.closest('.ctrl')) return;
+  const el = e.target.closest('[data-id]'); if (!el || lb.contains(el)) return;
+  const pv = el._pv;
+  if (pv && document.fullscreenElement === pv.box) { pv.wanted ? pv.pause() : pv.play(); return; } // plein écran : clic = pause / lecture
+  const t = pv ? pv.time() : 0; if (pv) pv.pause();
+  openFilm(el.dataset.id, t);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && lb.classList.contains('open')) closeFilm();
+  if (e.key === 'Enter' && e.target.matches('.card')) openFilm(e.target.dataset.id);
+});
+document.getElementById('lbClose').onclick = closeFilm;
+lb.addEventListener('click', e => { if (e.target === lb) closeFilm(); });
+
+// En-tête et apparition au défilement
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 20), {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
